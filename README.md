@@ -22,7 +22,8 @@ cd skill-studio
 go install ./cmd/skills
 ```
 
-<p align="center"><img src="docs/images/skill-studio-try-it.gif" alt="The three commands below, run in a terminal: a skill checked, its signature checked, and a skill refused with the rule it broke" width="100%"></p>
+`go install` puts `skills` into Go's `bin` directory (`GOBIN`, or else the `bin` directory under `go env GOPATH`). If
+your shell cannot find `skills`, add that directory to your `PATH`.
 
 **1. Check a real skill.** `read-files` is a small skill that comes with the examples:
 
@@ -30,8 +31,8 @@ go install ./cmd/skills
 skills verify examples/valid/read-files
 ```
 
-You see its name, its fingerprint (`7273c811…`, the same as in `examples/HASHES.txt`), `format: skill-format-v1 ok`
-and `signature: not checked`.
+You see its name, the level it reaches (`level: 2`, explained under [Use it](#use-it)), its fingerprint (`bf5b1945…`,
+the same as in `examples/HASHES.txt`), `format: skill-format-v1 ok` and `signature: not checked`.
 
 **2. Check its signature.** The examples include a signature made with a demonstration key:
 
@@ -47,10 +48,12 @@ how the check works and nothing about who signed. Never sign a real skill with i
 **3. See a refusal.** This skill ships a script, which the format does not allow:
 
 ```
-skills verify examples/invalid/sf-file-script/has-script
+skills verify examples/invalid/sf-file-script/has-script --level 2
 ```
 
-It exits with code `1` and names the rule it broke. Every directory under `examples/invalid/` breaks exactly one rule.
+It exits with code `1` and names the rule it broke. `--level 2` asks for the full format; without it, this skill is
+reported as level 1 and the exit code is `3`. Every directory under `examples/invalid/` breaks exactly one rule of the
+format.
 
 ## The problem
 
@@ -118,7 +121,7 @@ verify the skill *format*, and build an independent implementation of it, with n
 |---|---|
 | [`spec/SKILL_FORMAT_V1.md`](spec/SKILL_FORMAT_V1.md) | the skill format, version 1, with its canonical hash and the meaning of "verified" |
 | [`spec/skill-format-v1.schema.json`](spec/skill-format-v1.schema.json) | the front matter as a JSON Schema (draft 2020-12) |
-| [`cmd/skills`](cmd/skills) | `skills verify`, an offline checker for a skill directory |
+| [`cmd/skills`](cmd/skills) | the `skills` program, which works offline: `verify` checks a skill directory, `check` runs static text checks over it, `export` writes it in another tool's format ([`docs/ADAPTERS.md`](docs/ADAPTERS.md)) |
 | [`examples/`](examples) | skills the format accepts, one skill per rule it refuses, and a signed demonstration |
 
 The quarantine, the sandbox runs against mocks, the multi-model reviews, the release and the record are in Saphan Studio
@@ -133,18 +136,24 @@ skills verify path/to/my-skill
 skills verify path/to/my-skill --signature my-skill.sig --pubkey author.pub
 ```
 
-`skills verify <dir>` checks the directory against the schema and the layout rules, and prints the skill's canonical
-hash:
+`skills verify <dir>` reads the directory at two levels and prints the one it reaches. Level 1 is valid Agent Skills.
+Level 2, the Saphan Studio profile, adds the rules of skill format v1 (the schema and the layout rules). At level 2 it
+prints the skill's canonical hash:
 
 ```
 skill: read-files
-canonical-sha256: 7273c8112a081b0c93ac5b4f7a33f8dc4b6b50df2b55f0ae0dfdd8ff7000db2c
+level: 2 (valid Agent Skills, and the Saphan Studio profile is met)
+canonical-sha256: bf5b19457af24bf98981e91b5c814a1ba013a8abbd4fd7221e05fceacb96a097
 format: skill-format-v1 ok
 signature: not checked
 ```
 
 With `--signature` and `--pubkey` it also checks an ed25519 signature over that hash, with no network access. Exit codes:
-`0` pass, `1` refused with a named rule (printed on stderr), `2` usage.
+`0` level 2 reached (with `--level 1`, level 1 or 2), `1` refused with a named rule (printed on stderr), `2` usage,
+`3` level 1 only, when no `--level` is given.
+
+`skills check <dir>` looks for listed patterns in a skill's files, such as hidden characters, scripts and URLs a skill
+is told to fetch. `skills export <dir> --format <name> --out <dir>` writes a skill in another tool's format.
 
 ## What "verified" means, and what it does not
 
@@ -158,7 +167,8 @@ Those questions are what the checks in Saphan Studio answer, and each answer nam
 
 ## Honest limits
 
-- This repository checks the **format** and the **signature**. It does not judge what a skill says or does.
+- This repository checks the **format**, the **signature** and a listed set of **text patterns** (`skills check`). It does
+  not judge what a skill does, and a clean check says only that those patterns were not found.
 - The quarantine, sandbox, multi-model review and release described above are being built in Saphan Studio. They are
   not available yet, and this page will say when they are.
 - A signature proves that a text is unchanged since a key signed it. It does not prove that the signer was right.

@@ -1,0 +1,3 @@
+go.sum secret-entropy module checksums are public hashes of open-source modules, not secrets
+examples/signing/demo-public-key.b64 secret-entropy the demo PUBLIC key of the signing example; a public key is published by design
+examples/signing/read-files.sig.b64 secret-entropy the demo signature of the signing example; a signature over published bytes is public

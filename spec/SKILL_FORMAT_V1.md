@@ -235,7 +235,7 @@ A change to any byte of the canonical text changes the hash.
 whole file, and
 
 ```
-sha256 = 7273c8112a081b0c93ac5b4f7a33f8dc4b6b50df2b55f0ae0dfdd8ff7000db2c
+sha256 = bf5b19457af24bf98981e91b5c814a1ba013a8abbd4fd7221e05fceacb96a097
 ```
 
 **Worked example 2: a file with a header.** The file

@@ -32,7 +32,8 @@ The specification, the JSON Schema and `skills verify`. In particular, report:
 ## What is not in scope
 
 - What a skill instructs an agent to do. This repository checks the form of a
-  skill and a signature over its text; it makes no statement about behaviour.
+  skill, a signature over its text and, with `skills check`, a listed set of
+  text patterns; it makes no statement about behaviour.
 - The Skill Studio engine, which is not in this repository.
 - A key that its holder lost or leaked: the verifier checks a signature against
   the key it is given.

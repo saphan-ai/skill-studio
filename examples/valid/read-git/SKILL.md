@@ -12,7 +12,7 @@ metadata:
   saphan.param.growth_refs: "refs in the growth test's repository; default: 5000"
   saphan.param.deadline: "deadline per git call; default: 10 s"
   saphan.conflicts: "none"
-  saphan.upstream: "none — written for this project from the advisor design of 2026-10-26"
+  saphan.upstream: "none — written for this project"
 ---
 
 # Reading git

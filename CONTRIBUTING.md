@@ -30,7 +30,8 @@ do not:
 - A test that guards a refusal changes exactly the field the rule guards and
   nothing else. Show that it fails when the rule is removed.
 - Do not weaken a test or an example to make a change pass.
-- Standard library only; a new dependency needs an issue first.
+- The standard library and `gopkg.in/yaml.v3` only; a new dependency needs an
+  issue first.
 
 ## Wording
 

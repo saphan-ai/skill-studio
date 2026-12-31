@@ -12,7 +12,7 @@ metadata:
   saphan.param.growth_bytes: "size of the growth test's largest file; default: 256 MiB"
   saphan.param.deadline: "deadline for one read; default: 5 s"
   saphan.conflicts: "none"
-  saphan.upstream: "none — written for this project from the advisor design of 2026-10-26"
+  saphan.upstream: "none — written for this project"
 ---
 
 # Reading files

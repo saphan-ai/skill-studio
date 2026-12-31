@@ -30,7 +30,11 @@ func TestAgentSkillsExamplesReachLevel1WithExactlyTheirProfileRules(t *testing.T
 	}
 	for n, want := range agentSkillsExamples {
 		t.Run(n, func(t *testing.T) {
-			res, err := Verify(repoPath("examples", "agentskills", n))
+			path := repoPath("examples", "agentskills", n)
+			if n == "αβγ-δεζ" {
+				path = repoPath("internal", "skillfmt", "testdata", n)
+			}
+			res, err := Verify(path)
 			if err != nil {
 				t.Fatal(err)
 			}

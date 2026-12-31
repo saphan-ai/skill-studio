@@ -19,9 +19,9 @@ var writeExamples = flag.Bool("write-examples", false, "rewrite examples/signing
 
 const (
 	readFiles     = "../../examples/valid/read-files"
-	readFilesHash = "7273c8112a081b0c93ac5b4f7a33f8dc4b6b50df2b55f0ae0dfdd8ff7000db2c"
+	readFilesHash = "bf5b19457af24bf98981e91b5c814a1ba013a8abbd4fd7221e05fceacb96a097"
 	readGit       = "../../examples/valid/read-git"
-	readGitHash   = "76a80fd3b7916e0e77efe5657da679a5f35aa136008bc1ae78bd1044e44dab07"
+	readGitHash   = "f88562fab341124b1d98c37a4408684c2f9f4e83a1845db0966cfb7e966ead4b"
 )
 
 func do(args ...string) (code int, stdout, stderr string) {
